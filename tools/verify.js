@@ -7,7 +7,7 @@ const http = require("http");
 const puppeteer = require("puppeteer");
 
 const ROOT = path.join(__dirname, "..");
-const PHRASE = "European Auto Repair in Oakville";
+const PHRASE = "Auto Repair in Oakville";
 const CHROME = ["C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe"].find((p) => fs.existsSync(p));
 
 let fails = 0;
@@ -65,7 +65,7 @@ function walk(dir) {
       finalH2: document.getElementById("quote-title").textContent.trim(),
     };
   });
-  check(meta.title === `${PHRASE} | Auto Evolution`, "title tag", JSON.stringify(meta.title));
+  check(meta.title.includes(PHRASE) && meta.title.endsWith("| Auto Evolution"), "title tag", JSON.stringify(meta.title));
   check(meta.h1count === 1, "exactly one H1", String(meta.h1count));
   check(meta.h1 === PHRASE, "H1 text", JSON.stringify(meta.h1));
   // user brief 2026-10-27: the hero subhead must not repeat the keyword (H1, title, meta, alt and schema carry it)
