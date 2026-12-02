@@ -560,7 +560,7 @@ h3 { font-stretch: 88%; }
    darkening starts just above the address line and eases in, so taller phones don't go muddy. */
 /* phones break the headline as European / Auto Repair / in Oakville; it can still wrap if the font is slow */
 .hero h1 .h1-br { display: none; }
-/* "Auto Repair" never splits; "in Oakville" is the last line and can still wrap if it ever has to, so nothing overflows */
+/* each headline line ("European", "Auto Repair", "in Oakville") stays whole on phones */
 @media (max-width: 767px) { .hero h1 .h1-br { display: inline; } .hero h1 .ln { white-space: nowrap; } }
 @media (max-width: 767px) {
   .hero-stage { min-height: min(84vh, 720px); min-height: min(84svh, 720px); }
@@ -628,3 +628,5 @@ h3 { font-stretch: 88%; }
 .rail-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: background-color var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out); }
 .rail-dots button[aria-current="true"]::before { background: var(--accent); transform: scale(1.3); }
 #reviews .rail-head { margin-top: clamp(40px, 5vw, 72px); }
+/* small phones: long short-sweet quotes may wrap instead of pushing the page sideways */
+@media (max-width: 479px) { .short-sweet q { white-space: normal; } }
